@@ -1,0 +1,64 @@
+name: Publish theme
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: publish-theme-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Check manually increased version
+        id: version
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+        run: node scripts/release-version.cjs
+      - name: Package and inspect VSIX
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          vsix="dark-2026-atom-syntax-${VERSION}.vsix"
+          npx vsce package --out "$vsix" --skip-license
+          node scripts/check-vsix.cjs "$vsix" "$VERSION"
+      - name: Save VSIX for recovery
+        if: steps.version.outputs.release == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-${{ steps.version.outputs.version }}
+          path: dark-2026-atom-syntax-${{ steps.version.outputs.version }}.vsix
+          if-no-files-found: error
+      - name: Publish to VS Code Marketplace
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if test -n "$(git ls-remote --tags origin "refs/tags/$TAG")"; then
+            echo "Tag $TAG already exists; refusing duplicate publication" >&2
+            exit 1
+          fi
+          npx vsce publish --packagePath "dark-2026-atom-syntax-${VERSION}.vsix" --oidc
+      - name: Create GitHub release
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" "dark-2026-atom-syntax-${VERSION}.vsix" --target "$GITHUB_SHA" --title "$TAG" --generate-notes

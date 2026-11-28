@@ -1,3 +1,7 @@
 .agents/**
 openspec/**
+.github/**
+scripts/**
+package-lock.json
+.gitignore
 *.vsix
