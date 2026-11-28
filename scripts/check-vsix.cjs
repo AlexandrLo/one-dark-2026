@@ -14,14 +14,18 @@ for (const name of [
   'extension/themes/dark-2026-atom.json',
   'extension/readme.md',
   'extension/THIRD_PARTY_NOTICES.md',
+  'extension/assets/icon.png',
+  'extension/assets/preview-workbench.png',
+  'extension/assets/preview-syntax.png',
 ]) {
   assert(files.has(name), `Missing from VSIX: ${name}`);
 }
 for (const name of files) {
-  assert(!/^extension\/(?:openspec|\.agents|\.github|scripts|node_modules)\//.test(name), `Internal file in VSIX: ${name}`);
+  assert(!/^extension\/(?:AGENTS\.md|openspec\/|\.agents\/|\.github\/|scripts\/|node_modules\/)/.test(name), `Internal file in VSIX: ${name}`);
 }
 const manifest = JSON.parse(execFileSync('unzip', ['-p', file, 'extension/package.json'], { encoding: 'utf8' }));
 assert.equal(manifest.version, version);
 assert.equal(manifest.publisher, 'AlexandrLo');
 assert.equal(manifest.name, 'dark-2026-atom-syntax');
+assert.equal(manifest.icon, 'assets/icon.png');
 console.log(`Verified ${file}: version ${version}, theme and notices included`);

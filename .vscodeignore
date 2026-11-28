@@ -5,3 +5,4 @@ scripts/**
 package-lock.json
 .gitignore
 *.vsix
+AGENTS.md

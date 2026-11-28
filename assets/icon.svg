@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="One Dark 2026 theme icon">
+  <rect width="128" height="128" rx="26" fill="#191a1b"/>
+  <rect x="9" y="9" width="110" height="110" rx="19" fill="#121314" stroke="#3b3e40" stroke-width="2"/>
+  <path d="M47 37 24 64l23 27" fill="none" stroke="#e06c75" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m81 37 23 27-23 27" fill="none" stroke="#61afef" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 37 56 91" fill="none" stroke="#e5c07b" stroke-width="9" stroke-linecap="round"/>
+</svg>
