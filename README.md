@@ -20,7 +20,7 @@ The workflow in `.github/workflows/publish.yml` runs on pushes to `main`. It pub
 
 Before the first release:
 
-1. In [Marketplace publisher management](https://marketplace.visualstudio.com/manage), create or gain access to publisher ID `one-dark-2026` (the `publisher` in `package.json`). Check for existing Marketplace publications before choosing the next version.
+1. In [Marketplace publisher management](https://marketplace.visualstudio.com/manage), create or gain access to publisher ID `AlexandrLo` (the `publisher` in `package.json`). Check for existing Marketplace publications before choosing the next version.
 2. Under that publisher, create a **Trusted Publishing** policy for GitHub owner `AlexandrLo`, repository `one-dark-2026`, workflow filename `publish.yml`. Leave the policy's Environment field empty: the workflow does not use a GitHub environment. See the [VS Code trusted-publishing guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
 3. Allow GitHub Actions to run on the repository. The release job requests `id-token: write` for short-lived Marketplace OIDC authentication and `contents: write` for its GitHub release. No Marketplace PAT or repository secret is needed. Review/branch protection for `main` is recommended because a version bump there triggers public publication.
 

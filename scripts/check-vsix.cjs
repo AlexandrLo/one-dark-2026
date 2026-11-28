@@ -22,6 +22,6 @@ for (const name of files) {
 }
 const manifest = JSON.parse(execFileSync('unzip', ['-p', file, 'extension/package.json'], { encoding: 'utf8' }));
 assert.equal(manifest.version, version);
-assert.equal(manifest.publisher, 'one-dark-2026');
+assert.equal(manifest.publisher, 'AlexandrLo');
 assert.equal(manifest.name, 'dark-2026-atom-syntax');
 console.log(`Verified ${file}: version ${version}, theme and notices included`);

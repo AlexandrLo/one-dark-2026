@@ -2,8 +2,8 @@
   "name": "dark-2026-atom-syntax",
   "displayName": "One Dark 2026",
   "description": "Dark 2026 interface with Atom One Dark syntax colors.",
-  "version": "1.0.4",
-  "publisher": "one-dark-2026",
+  "version": "1.0.5",
+  "publisher": "AlexandrLo",
   "repository": {
     "type": "git",
     "url": "https://github.com/AlexandrLo/one-dark-2026.git"
