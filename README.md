@@ -12,7 +12,7 @@ code --new-window --extensionDevelopmentPath="$(pwd)" "$(pwd)"
 
 In the development host, open **Preferences: Color Theme** (Ctrl+K Ctrl+T) and select **One Dark 2026**. To return to the original look, choose **Dark 2026**. This does not modify the built-in theme.
 
-To install a local VSIX rather than run the development host, run `npm ci`, `npx vsce package --skip-license`, then `code --install-extension dark-2026-atom-syntax-1.0.3.vsix` (replace the filename with the current version). Select the same theme. Packaging needs Node.js 22+; displaying the theme does not need npm packages.
+To install a local VSIX rather than run the development host, run `npm ci`, `npx vsce package --skip-license`, then `code --install-extension <generated-file>.vsix` using the filename printed by the packaging command. Select the same theme. Packaging needs Node.js 22+; displaying the theme does not need npm packages.
 
 ## Publishing (maintainers)
 
