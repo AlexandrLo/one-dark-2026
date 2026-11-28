@@ -2,7 +2,7 @@
 
 ## Context
 
-The repository contains a manifest for a static theme (`one-dark-2026.dark-2026-atom-syntax`, currently `1.0.3`), its theme JSON, README, third-party notices, and `.vscodeignore`, but no GitHub Actions workflow or published GitHub release. Packaging is documented locally. See `proposal.md` for motivation and `specs/extension-distribution/spec.md` for release behavior.
+The repository initially contained a manifest for a static theme (`dark-2026-atom-syntax`, version `1.0.3`), its theme JSON, README, third-party notices, and `.vscodeignore`, but no GitHub Actions workflow or published GitHub release. Packaging was documented locally. See `proposal.md` for motivation and `specs/extension-distribution/spec.md` for release behavior.
 
 ## Goals / Non-Goals
 
@@ -34,7 +34,7 @@ The repository contains a manifest for a static theme (`one-dark-2026.dark-2026-
 
 ## Migration Plan
 
-1. Register or select Marketplace publisher `one-dark-2026`, and create a Trusted Publishing policy matching the workflow filename and repository. This is a one-time manual Marketplace action; no secret is stored in GitHub.
+1. Register or select Marketplace publisher `AlexandrLo`, and create a Trusted Publishing policy matching the workflow filename and repository. This is a one-time manual Marketplace action; no secret is stored in GitHub.
 2. Check for an existing Marketplace version or GitHub release before the first automated run. The repository currently has no GitHub releases; a publisher with a preexisting `1.0.3` publication needs manual reconciliation rather than a duplicate publish.
 3. Merge the workflow and tooling lockfile to `main`; an unchanged `1.0.3` must not publish. When ready, manually increment the extension version and update the lockfile in a push to `main`. Verify the resulting Marketplace version, GitHub tag, and downloadable VSIX.
 4. If a run fails, correct the cause and reconcile any partial Marketplace publication before retrying; never delete an existing version or force-move a release tag as an automatic rollback.

@@ -21,4 +21,4 @@ The theme can currently be packaged locally, but there is no repeatable way to p
 
 ## Impact
 
-A new GitHub Actions workflow, release guidance in `README.md`, and optionally packaging-tool configuration; the theme JSON and its runtime behavior remain unchanged. The workflow needs an existing Marketplace publisher matching `package.json` (`one-dark-2026`), a Trusted Publishing policy for this repository/workflow, and GitHub Actions permissions to mint an OIDC token and create releases. No long-lived publishing PAT is required.
+A new GitHub Actions workflow, release guidance in `README.md`, and optionally packaging-tool configuration; the theme JSON and its runtime behavior remain unchanged. The workflow needs an existing Marketplace publisher matching `package.json` (`AlexandrLo`), a Trusted Publishing policy for this repository/workflow, and GitHub Actions permissions to mint an OIDC token and create releases. No long-lived publishing PAT is required.
