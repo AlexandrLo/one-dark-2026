@@ -1,9 +1,9 @@
 {
   "name": "dark-2026-atom-syntax",
   "displayName": "One Dark 2026",
-  "description": "Dark 2026 interface with Atom One Dark syntax colors.",
+  "description": "Dark 2026 interface and terminal background with One Dark Pro syntax and ANSI colors.",
   "icon": "assets/icon.png",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "publisher": "AlexandrLo",
   "repository": {
     "type": "git",

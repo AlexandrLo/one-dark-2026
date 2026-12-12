@@ -7,7 +7,7 @@ Presents the theme clearly to visitors on GitHub and VS Code Marketplace while k
 ## Requirements
 
 ### Requirement: Concise visitor-facing description
-The extension SHALL present a brief README on GitHub and VS Code Marketplace that identifies the theme, describes its Dark 2026 interface and Atom One Dark syntax combination, and tells readers how to select it without requiring a detailed tour of palette rules or release procedures.
+The extension SHALL present a brief README on GitHub and VS Code Marketplace that identifies the theme, describes its Dark 2026 interface and terminal background with standard One Dark Pro syntax and terminal ANSI colors, and tells readers how to select it without requiring a detailed tour of syntax rules or release procedures.
 
 #### Scenario: First-time visitor evaluates the theme
 - **WHEN** a visitor opens the repository or extension listing
@@ -28,7 +28,7 @@ The extension SHALL have an original icon representing the theme that appears in
 - **THEN** a theme-specific icon is displayed instead of a generic placeholder
 
 ### Requirement: Preserve operational knowledge outside the short README
-The repository SHALL retain current development, release and recovery instructions, syntax palette notes, customization guidance, and upstream attribution in agent-accessible documentation while the README remains concise and continues to point users to required third-party notices.
+The repository SHALL retain current development, release and recovery instructions, the pinned syntax source, customization guidance, and upstream attribution in agent-accessible documentation while the README remains concise and continues to point users to required third-party notices.
 
 #### Scenario: Agent prepares a release
 - **WHEN** an agent or maintainer reads the repository guidance

@@ -1,6 +1,6 @@
 # Agent and maintainer guide
 
-This repository packages a standalone VS Code theme. The workbench, editor background, selection and cursor come from **Dark 2026**; syntax colors follow **Atom One Dark**. One Dark Pro is not required. Keep the public `README.md` short; maintain detailed development, release and palette notes here.
+This repository packages a standalone VS Code theme. The workbench, editor background, selection, cursor and terminal background come from **Dark 2026**; syntax highlighting and terminal ANSI colors come from the standard **One Dark Pro** theme. One Dark Pro is not required at runtime. Keep the public `README.md` short; maintain detailed development, release and palette notes here.
 
 ## Preview and use
 
@@ -37,22 +37,11 @@ Commit both `package.json` and `package-lock.json`, then push to `main`. The wor
 
 If Marketplace publication fails, fix its cause and rerun the failed workflow; no GitHub release is created. If Marketplace succeeded but GitHub release creation failed, **do not rerun publication**: download the saved `theme-<version>` artifact from that Actions run and reconcile the GitHub release for the original commit with that exact VSIX. For example, `gh run download <run-id> -n theme-<version>`, then `gh release create v<version> dark-2026-atom-syntax-<version>.vsix --target <commit-sha> --title v<version> --generate-notes`. Resolve any existing tag or draft release first; never overwrite a released version.
 
-## Syntax palette
+## Syntax source
 
-| Code role | Atom One Dark color |
-| --- | --- |
-| Neutral text and type separators | `#abb2bf` |
-| Comments | `#5c6370` |
-| Strings | `#98c379` |
-| Keywords | `#c678dd` |
-| JavaScript/TypeScript assignments | `#56b6c2` |
-| Variables, parameters, object keys, properties and tags | `#e06c75` |
-| Numeric constants and attributes | `#d19a66` |
-| Constant bindings, classes and types | `#e5c07b` |
-| Functions and methods | `#61afef` |
-| Regular expressions and escapes | `#56b6c2` |
+The `tokenColors`, `semanticHighlighting`, and `semanticTokenColors` in `themes/dark-2026-atom.json` come unchanged from the generated [One Dark Pro theme at commit c2f18e25](https://github.com/Binaryify/OneDark-Pro/blob/c2f18e25bd971c25dbbdb15df153d5fefd62b5cf/themes/OneDark-Pro.json). Do not reconstruct syntax roles from a smaller palette or layer the previous project's semantic overrides over these rules. To update the upstream snapshot, compare the complete syntax sections with a pinned upstream revision and check several languages with semantic highlighting both on and off.
 
-Comments, JavaScript/TypeScript parameters, JSX attribute names and `super` are italic, as is Markdown emphasis. Optional operators and JSX expression delimiters use purple; JSX tag punctuation stays neutral gray. VS Code's bracket-pair colorization can override the TextMate color of `{` and `}` in either theme.
+The `colors` section remains the self-contained Dark 2026 UI snapshot, except for neutral code text (`editor.foreground: #abb2bf`), the first three One Dark Pro bracket-pair colors, and terminal accents. The terminal and sticky-scroll backgrounds use Dark 2026 `#191A1B`, matching `panel.background`; the editor background is separately `#121314`. The remaining `terminal.*` and `terminalStickyScroll*` keys follow the same pinned One Dark Pro theme; Dark 2026-only terminal keys are omitted. VS Code's bracket-pair colorization can override TextMate punctuation colors.
 
 The original comment gray is subdued against the darker Dark 2026 editor background. If you prefer brighter comments, add both overrides below to your VS Code `settings.json` (change the example color as desired):
 
@@ -75,6 +64,6 @@ The original comment gray is subdued against the darker Dark 2026 editor backgro
 
 ## Sources and attribution
 
-- UI colors are a self-contained snapshot of the effective [VS Code 1.148.0 Dark 2026](https://github.com/microsoft/vscode/blob/main/extensions/theme-defaults/themes/2026-dark.json) palette, including its `dark_modern.json`, `dark_plus.json` and `dark_vs.json` parent color rules. All effective UI colors are retained except `editor.foreground` (neutral code text) and the three bracket-pair highlight colors, which follow One Dark Pro.
-- Syntax colors and role meanings are from [Atom One Dark syntax](https://github.com/atom/one-dark-syntax/blob/master/styles/syntax-variables.less). [One Dark Pro](https://github.com/Binaryify/OneDark-Pro/blob/master/themes/OneDark-Pro.json) informs selected syntax scopes, italic styles, and bracket-pair colors; it is not a runtime dependency.
-- See `THIRD_PARTY_NOTICES.md` for the upstream MIT notices. Future VS Code changes to Dark 2026 are not automatically incorporated.
+- UI colors are a self-contained snapshot of the effective [VS Code 1.148.0 Dark 2026](https://github.com/microsoft/vscode/blob/main/extensions/theme-defaults/themes/2026-dark.json) palette, including its `dark_modern.json`, `dark_plus.json` and `dark_vs.json` parent color rules. Effective UI colors are retained except `editor.foreground` (neutral code text), the three bracket-pair highlight colors, and terminal accents. The terminal and editor backgrounds retain their distinct Dark 2026 values.
+- Syntax rules, semantic token settings, bracket-pair colors, and terminal accents come from the generated [standard One Dark Pro theme at commit c2f18e25](https://github.com/Binaryify/OneDark-Pro/blob/c2f18e25bd971c25dbbdb15df153d5fefd62b5cf/themes/OneDark-Pro.json); it is not a runtime dependency.
+- See `THIRD_PARTY_NOTICES.md` for the upstream MIT notices. Future VS Code changes to Dark 2026 and One Dark Pro changes are not automatically incorporated.
